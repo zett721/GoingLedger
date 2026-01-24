@@ -1,12 +1,12 @@
-# 💰 GoingLedger | 构音个人记账本
+# 💰 GoingLedger | 构引记账本
 
 [![Go Version](https://img.shields.io/badge/Language-Go%201.21+-blue.svg)](https://golang.org/)
 [![Fyne Version](https://img.shields.io/badge/UI-Fyne%20v2-orange.svg)](https://fyne.io/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**GoLedger** 是一款用于的桌面终端应用。它摒弃了繁琐的点击操作，通过 **智能匹配** 和 **键盘先行** 的逻辑，让你在几秒钟内完成一笔复杂的流水录入。
+**GoingLedger**/**构引记账本** 是一款用于记账的桌面终端应用，拥有优秀的可自定义性。它摒弃了繁琐的点击操作，通过 **智能匹配** 和 **键盘先行** 的逻辑，让你在几秒钟内完成一天的流水录入。
 
-> **为什么选择 GoLedger？**
+> **为什么选择 GoingLedger？**
 > - ⚡ **快**：键盘数字键跳转，流水录入无需鼠标。
 > - 🧠 **灵**：内置两层智能匹配逻辑，备注写完分类也就选好了。
 > - 📊 **深**：自带饼图、趋势图，资产动态一目了然。
@@ -59,19 +59,24 @@
 ### 下载与运行
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/Goledger.git
-cd Goledger
+......
 
 # 直接编译并运行
 go run .
 
-# 编译成独立可执行文件 (Windows)
-go build -ldflags "-H windowsgui" -o GoLedger.exe .
+# 使用我的logo编译为可执行文件(根据操作系统选择)
+fyne package -os windows -icon icon.png
+fyne package -os linux -icon icon.png
+fyne package -os darwin -icon icon.png
+
+
+# 直接编译成独立可执行文件 (Windows)
+go build -ldflags "-H windowsgui" -o GoingLedger.exe .
 ```
 
 ---
 
-## � 目录结构
+## 目录结构
 
 项目采用了清晰的 **“单包多文件”** 重构结构，便于二次开发：
 - `ui_record.go`: 核心录入逻辑。
@@ -82,10 +87,10 @@ go build -ldflags "-H windowsgui" -o GoLedger.exe .
 
 ---
 
-## �️ 开源协议
+## 开源协议
 
 本项目采用 [MIT License](LICENSE) 协议。
 
 ---
 
-**享受记账的快感，从 GoLedger 开始。** �
+**享受记账的快感，从 GoingLedger 开始。** �

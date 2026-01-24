@@ -1,9 +1,9 @@
-# GoLedger 项目文件结构说明
+# GoingLedger 项目文件结构说明
 
 ## 📁 当前文件结构
 
 ```
-Goledger/
+GoingLedger/
 ├── main.go              # 应用入口，初始化和标签页管理
 ├── config.go            # 全局配置（分类定义、默认规则）
 ├── store.go             # 数据存储层（CSV操作、分类管理）
