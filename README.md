@@ -39,7 +39,7 @@
 ---
 
 ## 🎨 界面展示
-
+![alt text](image.png)
 应用包含六大核心标签页：
 - **📝 记账操作**：主阵地，支持智能匹配与快捷录入。
 - **📋 查阅分析**：全量数据搜索，支持关键词快速过滤。
@@ -93,4 +93,4 @@ go build -ldflags "-H windowsgui" -o GoingLedger.exe .
 
 ---
 
-**享受记账的快感，从 GoingLedger 开始。** �
+**享受记账的快感，从 GoingLedger 开始。**
