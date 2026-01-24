@@ -1,4 +1,4 @@
-module goledger
+module GoingLedger
 
 go 1.25.6
 

@@ -11,7 +11,7 @@ import (
 func main() {
 	// 1. 初始化应用
 	myApp := app.New()
-	myWindow = myApp.NewWindow("GoLedger 记账本")
+	myWindow = myApp.NewWindow("GoingLedger 记账本")
 	myWindow.Resize(fyne.NewSize(1100, 750))
 
 	if err := InitLedgerFile(); err != nil {
