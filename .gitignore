@@ -1,0 +1,23 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+goledger
+
+# Fyne build artifacts
+fyne-cross/
+
+# Local data (Keep as templates if you want to include defaults)
+# old_ledger.csv
+# rules.json
+# quickentries.json
+
+# IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

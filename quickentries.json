@@ -1,0 +1,38 @@
+[
+  {
+    "name": "早餐",
+    "category": "食品餐饮",
+    "sub_category": "早餐",
+    "type": "支出"
+  },
+  {
+    "name": "午餐",
+    "category": "食品餐饮",
+    "sub_category": "午餐",
+    "type": "支出"
+  },
+  {
+    "name": "咖啡",
+    "category": "食品餐饮",
+    "sub_category": "饮料酒水",
+    "type": "支出"
+  },
+  {
+    "name": "晚餐",
+    "category": "食品餐饮",
+    "sub_category": "晚餐",
+    "type": "支出"
+  },
+  {
+    "name": "夜宵",
+    "category": "食品餐饮",
+    "sub_category": "夜宵",
+    "type": "支出"
+  },
+  {
+    "name": "宿舍洗澡",
+    "category": "休闲娱乐",
+    "sub_category": "宿舍洗澡",
+    "type": "支出"
+  }
+]
