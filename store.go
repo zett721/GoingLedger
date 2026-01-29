@@ -4,13 +4,27 @@ import (
 	"encoding/csv"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 )
 
 // 常量定义
-const LedgerFile = "old_ledger.csv"
+const LedgerFileName = "old_ledger.csv"
+
+// 获取存储路径
+func getStorePath(filename string) string {
+	if myApp == nil {
+		return filename
+	}
+	root := myApp.Storage().RootURI().Path()
+	// 确保目录存在
+	if _, err := os.Stat(root); os.IsNotExist(err) {
+		os.MkdirAll(root, 0755)
+	}
+	return filepath.Join(root, filename)
+}
 
 // 账本记录结构体
 type Record struct {
@@ -27,9 +41,10 @@ type Record struct {
 
 // 初始化 CSV 文件
 func InitLedgerFile() error {
-	_, err := os.Stat(LedgerFile)
+	path := getStorePath(LedgerFileName)
+	_, err := os.Stat(path)
 	if os.IsNotExist(err) {
-		file, err := os.Create(LedgerFile)
+		file, err := os.Create(path)
 		if err != nil {
 			return err
 		}
@@ -52,7 +67,7 @@ func InitLedgerFile() error {
 func AddRecord(r Record) error {
 	InitLedgerFile()
 
-	file, err := os.OpenFile(LedgerFile, os.O_APPEND|os.O_WRONLY, 0644)
+	file, err := os.OpenFile(getStorePath(LedgerFileName), os.O_APPEND|os.O_WRONLY, 0644)
 	if err != nil {
 		return err
 	}
@@ -93,7 +108,7 @@ func AddRecord(r Record) error {
 func LoadRecords() ([]Record, error) {
 	InitLedgerFile()
 
-	file, err := os.Open(LedgerFile)
+	file, err := os.Open(getStorePath(LedgerFileName))
 	if err != nil {
 		return nil, err
 	}
@@ -159,7 +174,7 @@ func normalizeDate(input string) string {
 func DeleteRecord(targetID int) error {
 	InitLedgerFile()
 
-	file, err := os.Open(LedgerFile)
+	file, err := os.Open(getStorePath(LedgerFileName))
 	if err != nil {
 		return err
 	}
@@ -177,7 +192,7 @@ func DeleteRecord(targetID int) error {
 
 	rows = append(rows[:targetID], rows[targetID+1:]...)
 
-	file, err = os.Create(LedgerFile)
+	file, err = os.Create(getStorePath(LedgerFileName))
 	if err != nil {
 		return err
 	}
@@ -194,7 +209,7 @@ func DeleteRecord(targetID int) error {
 func UpdateRecord(id int, r Record) error {
 	InitLedgerFile()
 
-	file, err := os.Open(LedgerFile)
+	file, err := os.Open(getStorePath(LedgerFileName))
 	if err != nil {
 		return err
 	}
@@ -233,7 +248,7 @@ func UpdateRecord(id int, r Record) error {
 		r.Note,
 	}
 
-	file, err = os.Create(LedgerFile)
+	file, err = os.Create(getStorePath(LedgerFileName))
 	if err != nil {
 		return err
 	}

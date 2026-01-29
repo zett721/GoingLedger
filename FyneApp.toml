@@ -1,0 +1,6 @@
+[Details]
+  AppID = "com.goingledger.app"
+  Name = "GoingLedger"
+  Release = 1.1
+  Build = 4
+  Icon = "icon.png"

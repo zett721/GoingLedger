@@ -8,11 +8,13 @@ GoingLedger
 
 # Fyne build artifacts
 fyne-cross/
+*.apk
+*.exe
 
-# Local data (Keep as templates if you want to include defaults)
-# old_ledger.csv
-# rules.json
-# quickentries.json
+# Local data (建议忽略以防隐私泄露)
+old_ledger.csv
+rules.json
+quickentries.json
 
 # IDEs
 .idea/

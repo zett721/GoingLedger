@@ -6,7 +6,7 @@ import (
 )
 
 // 快捷录入配置文件
-const QuickEntriesFile = "quickentries.json"
+const QuickEntriesFileName = "quickentries.json"
 
 // 快捷录入项
 type QuickEntry struct {
@@ -21,7 +21,8 @@ var QuickEntriesConfig []QuickEntry
 
 // 初始化快捷录入配置
 func InitQuickEntries() error {
-	_, err := os.Stat(QuickEntriesFile)
+	path := getStorePath(QuickEntriesFileName)
+	_, err := os.Stat(path)
 	if os.IsNotExist(err) {
 		// 使用默认配置
 		QuickEntriesConfig = []QuickEntry{
@@ -36,7 +37,7 @@ func InitQuickEntries() error {
 	}
 
 	// 从文件加载
-	data, err := os.ReadFile(QuickEntriesFile)
+	data, err := os.ReadFile(getStorePath(QuickEntriesFileName))
 	if err != nil {
 		return err
 	}
@@ -54,7 +55,7 @@ func SaveQuickEntries() error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(QuickEntriesFile, data, 0644)
+	return os.WriteFile(getStorePath(QuickEntriesFileName), data, 0644)
 }
 
 // 添加快捷录入项

@@ -11,6 +11,7 @@ import (
 
 // 全局状态组件
 var (
+	myApp        fyne.App
 	myWindow     fyne.Window
 	dateEntry    *widget.Entry
 	typeSelect   *widget.Select

@@ -10,7 +10,7 @@ import (
 
 func main() {
 	// 1. 初始化应用
-	myApp := app.New()
+	myApp = app.NewWithID("com.goingledger.app")
 	myWindow = myApp.NewWindow("GoingLedger构引记账本")
 	myWindow.Resize(fyne.NewSize(1100, 750))
 
@@ -32,6 +32,8 @@ func main() {
 	categoryContent := makeCategoryTab()
 	quickEntryContent := makeQuickEntryTab() // 快捷录入配置页面
 
+	syncContent := makeSyncTab()
+
 	tabs := container.NewAppTabs(
 		container.NewTabItemWithIcon(" 记账", theme.DocumentCreateIcon(), recordContent),
 		container.NewTabItemWithIcon(" 查阅分析", theme.InfoIcon(), analysisContent),
@@ -39,6 +41,7 @@ func main() {
 		container.NewTabItemWithIcon(" 智能匹配规则", theme.SettingsIcon(), rulesContent),
 		container.NewTabItemWithIcon(" 分类管理", theme.FolderIcon(), categoryContent),
 		container.NewTabItemWithIcon(" 快捷录入", theme.ContentAddIcon(), quickEntryContent),
+		container.NewTabItemWithIcon(" 同步同步", theme.ViewRefreshIcon(), syncContent),
 	)
 
 	tabs.OnSelected = func(t *container.TabItem) {
