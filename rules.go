@@ -6,7 +6,7 @@ import (
 )
 
 // 规则文件路径
-const RulesFile = "rules.json"
+const RulesFileName = "rules.json"
 
 // 规则存储结构
 type RulesStore struct {
@@ -16,7 +16,8 @@ type RulesStore struct {
 
 // 初始化规则（从文件加载或使用默认值）
 func InitRules() error {
-	_, err := os.Stat(RulesFile)
+	path := getStorePath(RulesFileName)
+	_, err := os.Stat(path)
 	if os.IsNotExist(err) {
 		// 文件不存在，使用默认值
 		for k, v := range DefaultExactRules {
@@ -29,7 +30,7 @@ func InitRules() error {
 	}
 
 	// 从文件加载
-	data, err := os.ReadFile(RulesFile)
+	data, err := os.ReadFile(getStorePath(RulesFileName))
 	if err != nil {
 		return err
 	}
@@ -54,5 +55,5 @@ func SaveRules() error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(RulesFile, data, 0644)
+	return os.WriteFile(getStorePath(RulesFileName), data, 0644)
 }
